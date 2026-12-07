@@ -366,6 +366,25 @@
   @media(max-width:420px){.rush-title{font-size:24px}.rush-total-value{font-size:44px}.rush-change{font-size:25px}}
   @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
   @media print{body::before,body::after,.fab,.actions,.icon-btn,.bnav{display:none!important}}
+
+  /* ================= Barang Langganan: chip tanpa harga + Atur ================= */
+  .fav-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:18px}
+  .fav-head .chip-title{margin-top:0}
+  .fav-manage{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--line);background:var(--card);color:var(--text);border-radius:999px;padding:6px 14px;font:inherit;font-size:13px;font-weight:800;cursor:pointer;min-height:44px}
+  .fav-manage .ico{width:18px;height:18px}
+  .chip.fav.noprice::after{content:none}
+  .chip.fav .np{font-weight:700;font-size:12px;color:var(--orange);border:1.5px dashed var(--orange-line);border-radius:999px;padding:2px 8px;margin-left:2px}
+  .fm-list{display:flex;flex-direction:column;gap:8px}
+  .fm-row{display:flex;align-items:center;gap:8px;padding:8px 8px 8px 14px;border:1.5px solid var(--line);border-radius:16px;background:var(--bg)}
+  .fm-info{flex:1;min-width:0}
+  .fm-name{font-weight:800;font-size:15px;overflow-wrap:anywhere}
+  .fm-price{font-size:13px;color:var(--muted);font-weight:700}
+  .fm-price.none{color:var(--orange)}
+  .fm-btn{flex:none;min-width:44px;min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--text);font:inherit;font-size:13px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0 10px}
+  .fm-btn.del{color:var(--red);border-color:var(--red-line)}
+  .fm-btn .ico{width:20px;height:20px}
+  .fm-empty{padding:14px;text-align:center;color:var(--muted);font-size:14px}
+  #favModal{z-index:150} /* di bawah dialog konfirmasi (200) biar konfirmasi hapus keliatan */
 /* Plus Jakarta Sans (OFL) — file woff2 yang sama persis kayak yang dikirim Google Fonts, disimpen lokal biar jalan offline */
 @font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:400 800;font-display:swap;src:url(./fonts/pjs-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:400 800;font-display:swap;src:url(./fonts/pjs-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
@@ -404,6 +423,7 @@
 <symbol id="i-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h12M9 12h12M9 18h12"/><circle cx="4.5" cy="6" r="1.2" fill="currentColor"/><circle cx="4.5" cy="12" r="1.2" fill="currentColor"/><circle cx="4.5" cy="18" r="1.2" fill="currentColor"/></symbol>
 <symbol id="i-bars" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="12" width="4" height="8" rx="1"/><rect x="10" y="7" width="4" height="13" rx="1"/><rect x="17" y="3" width="4" height="17" rx="1"/></symbol>
 <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.3" fill="currentColor"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></symbol>
 <symbol id="i-save" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></symbol>
 <symbol id="i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></symbol>
 <symbol id="i-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></symbol>
@@ -619,7 +639,10 @@
     <div class="today-strip" id="rushStrip" aria-live="off"></div>
 
     <div id="favWrap" style="display:none">
-      <div class="chip-title">⭐ Barang Langganan — sekali tap langsung masuk</div>
+      <div class="fav-head">
+        <div class="chip-title">⭐ Barang Langganan — sekali tap langsung masuk</div>
+        <button type="button" class="fav-manage" id="btnManageFav"><svg class="ico" aria-hidden="true"><use href="#i-gear"/></svg> Atur</button>
+      </div>
       <div class="chips" id="favChips"></div>
     </div>
 
@@ -783,6 +806,30 @@
   </div>
 </div>
 
+<!-- ATUR BARANG LANGGANAN -->
+<div class="modal" id="favModal" role="dialog" aria-modal="true" aria-labelledby="favModalTitle">
+  <div class="modal-card">
+    <div id="favListView">
+      <h3 id="favModalTitle" style="margin:0 0 4px;font-size:19px">⭐ Atur Barang Langganan</h3>
+      <p class="small" style="margin:0 0 12px">Ubah nama atau harga, hapus, atau tambah barang. Harga yang masih kosong bisa diisi kapan aja.</p>
+      <div class="fm-list" id="favManageList"></div>
+      <button class="btn btn-secondary btn-sm" id="btnFavAdd" type="button" style="margin-top:10px"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg> Tambah Barang</button>
+      <button class="btn btn-primary" id="btnFavDone" type="button" style="margin-top:10px">Selesai</button>
+    </div>
+    <div id="favEditView" hidden>
+      <h3 id="favEditTitle" style="margin:0 0 12px;font-size:19px">Ubah Barang</h3>
+      <label for="favEditName">Nama Barang</label>
+      <input id="favEditName" type="text" autocomplete="off" placeholder="Misal: Mie" />
+      <label for="favEditPrice" style="margin-top:10px;display:block">Harga <span style="font-weight:600">(boleh kosong dulu)</span></label>
+      <input id="favEditPrice" type="text" inputmode="numeric" autocomplete="off" placeholder="Belum ada harga" />
+      <div class="grid2" style="margin-top:16px">
+        <button class="btn btn-secondary" id="btnFavEditCancel" type="button">Batal</button>
+        <button class="btn btn-primary" id="btnFavEditSave" type="button">Simpan</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- PWA: toast versi baru (ketuk buat update) -->
 <button type="button" class="pwa-update" id="pwaUpdateToast" aria-live="polite">
   <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v5h-5"/></svg>
@@ -796,7 +843,8 @@
 
   /* ================= Penyimpanan (localStorage, aman kalau diblokir) ================= */
   var KEY_TX='warung.v2.transactions', KEY_LACI='warung.v2.laci', KEY_THEME='warung.v2.theme',
-      KEY_BACKUP='warung.v2.lastBackup', KEY_HELP='warung.v2.helpSeen';
+      KEY_BACKUP='warung.v2.lastBackup', KEY_HELP='warung.v2.helpSeen',
+      KEY_LANGGANAN='warung.v2.langganan', KEY_SEEDED='warung.v2.seededDefaults';
   var storageOK=true;
   try{ localStorage.setItem('__w','1'); localStorage.removeItem('__w'); }catch(e){ storageOK=false; }
   function sGet(k){ try{ return storageOK ? localStorage.getItem(k) : null; }catch(e){ return null; } }
@@ -983,7 +1031,7 @@
   function restore(s){ allTx=s.tx; laciData=s.laci; persist(); render(); setLaciInputs(); renderRush(); showToast('Dikembalikan ✓'); }
 
   /* ================= Dialog & fokus ================= */
-  var layerIds=['rushMode','rekapMenu','resetModal','bigPriceModal'];
+  var layerIds=['rushMode','rekapMenu','favModal','resetModal','bigPriceModal'];
   function isOpen(id){ var e=$(id); return e && e.classList.contains('open'); }
   function topLayer(){
     for(var i=layerIds.length-1;i>=0;i--){ if(isOpen(layerIds[i])) return $(layerIds[i]); }
@@ -991,12 +1039,13 @@
   }
   function syncLayers(){
     var anyFull = isOpen('rushMode')||isOpen('rekapMenu');
-    var anyModal = isOpen('resetModal')||isOpen('bigPriceModal');
+    var anyModal = isOpen('resetModal')||isOpen('bigPriceModal')||isOpen('favModal');
     document.body.style.overflow = (anyFull||anyModal)?'hidden':'';
     $('app').inert = anyFull||anyModal;
     $('fab').inert = anyFull||anyModal;
     $('rushMode').inert = !isOpen('rushMode') || anyModal;
     $('rekapMenu').inert = !isOpen('rekapMenu') || anyModal;
+    $('favModal').inert = !isOpen('favModal') || isOpen('resetModal');
   }
   function focusables(root){
     return Array.prototype.slice.call(root.querySelectorAll('button,[href],input,textarea,select,summary,[tabindex]:not([tabindex="-1"])')).filter(function(e){
@@ -1015,6 +1064,7 @@
     if(e.key==='Escape'){
       if(isOpen('bigPriceModal')){ closeBigPrice(false); return; }
       if(isOpen('resetModal')){ closeConfirm(); return; }
+      if(isOpen('favModal')){ if(!$('favEditView').hidden){ showFavListView(); } else { closeFavModal(); } return; }
       if(isOpen('rushMode')){ closeRush(); return; }
       if(isOpen('rekapMenu')){ closeMenu(); return; }
     }
@@ -1060,7 +1110,7 @@
   $('btnBigConfirm').addEventListener('click',function(){ closeBigPrice(true); });
 
   // Kolom uang: format ribuan langsung pas ngetik
-  ['rushPrice','rushPaid','laciAwal','laciHitung'].forEach(function(id){
+  ['rushPrice','rushPaid','laciAwal','laciHitung','favEditPrice'].forEach(function(id){
     var el=$(id); if(!el) return;
     el.addEventListener('input',function(){ formatMoneyInput(el); });
   });
@@ -1154,21 +1204,98 @@
     });
     return Object.keys(map).map(function(k){return map[k];}).sort(function(a,b){ return b.count-a.count || b.time-a.time; });
   }
+  /* ====== Barang langganan yang diatur sendiri (tersimpan) + bawaan yang dipasang sekali ======
+     warung.v2.langganan = {"pinned":[{name, price|null}], "hidden":[nama-lowercase]}
+       pinned = barang yang ditambah/diubah lewat "Atur" (termasuk 3 bawaan). price null = belum ada harga.
+       hidden = barang dari riwayat yang dihapus/diubah namanya lewat "Atur", biar nggak muncul lagi.
+     warung.v2.seededDefaults = "1" kalau 3 bawaan udah pernah dipasang (cuma sekali). */
+  var DEFAULT_LANGGANAN=['Bensin 1 Liter','Marlboro Keteng','Mie'];
+  var langg={pinned:[],hidden:[]};
+  function normName(n){ return String(n||'').trim().replace(/\s+/g,' ').toLowerCase(); }
+  function loadLangganan(){
+    langg={pinned:[],hidden:[]};
+    try{
+      var raw=sGet(KEY_LANGGANAN); if(!raw) return;
+      var d=JSON.parse(raw); if(!d || typeof d!=='object') return;
+      var seen={};
+      (Array.isArray(d.pinned)?d.pinned:[]).forEach(function(p){
+        if(!p || typeof p.name!=='string') return;
+        var nm=p.name.trim(); if(!nm) return;
+        var k=normName(nm); if(seen[k]) return; seen[k]=1;
+        var pr=(typeof p.price==='number' && isFinite(p.price) && p.price>0) ? Math.round(p.price) : null;
+        langg.pinned.push({name:nm,price:pr});
+      });
+      (Array.isArray(d.hidden)?d.hidden:[]).forEach(function(h){ if(typeof h==='string' && h) langg.hidden.push(normName(h)); });
+    }catch(e){ langg={pinned:[],hidden:[]}; }
+  }
+  function saveLangganan(){ return sSet(KEY_LANGGANAN, JSON.stringify(langg)); }
+  function autoFavMap(){
+    var m={}; favorites().forEach(function(f){ m[normName(f.name)]=f; }); return m;
+  }
+  // Daftar chip yang ditampilin: yang diatur sendiri duluan, terus dari riwayat (yang nggak disembunyiin)
+  function favList(){
+    var out=[], seen={}, auto=autoFavMap();
+    langg.pinned.forEach(function(p){
+      var k=normName(p.name); if(seen[k]) return; seen[k]=1;
+      // belum ada harga tapi pernah kejual -> pakai harga terakhir dari catatan (catatannya sendiri nggak diubah)
+      var pr=p.price; if(!pr && auto[k] && auto[k].price) pr=auto[k].price;
+      out.push({name:p.name, price:pr||null, pinned:true});
+    });
+    favorites().forEach(function(f){
+      var k=normName(f.name);
+      if(seen[k] || langg.hidden.indexOf(k)>=0) return;
+      seen[k]=1;
+      out.push({name:f.name, price:f.price, pinned:false});
+    });
+    return out;
+  }
+  // Pasang 3 bawaan SEKALI. Nggak nimpa / nggak dobel sama barang yang udah ada (diatur sendiri atau dari riwayat).
+  function seedDefaultLangganan(){
+    if(sGet(KEY_SEEDED)) return false;
+    var have={};
+    langg.pinned.forEach(function(p){ have[normName(p.name)]=1; });
+    langg.hidden.forEach(function(h){ have[normName(h)]=1; }); // udah pernah dihapus -> jangan dipasang lagi
+    var changed=false;
+    DEFAULT_LANGGANAN.forEach(function(n){
+      var k=normName(n); if(have[k]) return;
+      langg.pinned.push({name:n, price:null}); have[k]=1; changed=true;
+    });
+    if(changed && !saveLangganan()) return false; // gagal nyimpen -> coba lagi lain kali
+    sSet(KEY_SEEDED,'1');
+    return changed;
+  }
   function renderFavs(){
-    var fav=favorites();
+    var fav=favList();
     var dl=$('nameList'); dl.innerHTML='';
     fav.slice(0,40).forEach(function(f){ var o=document.createElement('option'); o.value=f.name; dl.appendChild(o); });
     var box=$('favChips'); box.innerHTML='';
-    $('favWrap').style.display=fav.length?'block':'none';
+    $('favWrap').style.display='block'; // tombol "Atur" tetap ada walau daftar kosong
     fav.slice(0,8).forEach(function(f){
-      var b=document.createElement('button'); b.type='button'; b.className='chip fav';
+      var b=document.createElement('button'); b.type='button'; b.className='chip fav'+(f.price?'':' noprice');
       var nm=document.createElement('b'); nm.textContent=f.name;
-      b.appendChild(nm); b.appendChild(document.createTextNode(' '+formatDigits(f.price)));
-      b.setAttribute('aria-label','Tambah '+f.name+' '+formatRp(f.price));
-      b.addEventListener('click',function(){ pushRushItem(f.name,f.price,false); });
+      b.appendChild(nm);
+      if(f.price){
+        b.appendChild(document.createTextNode(' '+formatDigits(f.price)));
+        b.setAttribute('aria-label','Tambah '+f.name+' '+formatRp(f.price));
+        b.addEventListener('click',function(){ pushRushItem(f.name,f.price,false); });
+      } else {
+        var np=document.createElement('span'); np.className='np'; np.textContent='isi harga';
+        b.appendChild(np);
+        b.setAttribute('aria-label',f.name+', belum ada harga. Tap buat isi harga');
+        b.addEventListener('click',function(){ pickNoPriceFav(f.name); });
+      }
       box.appendChild(b);
     });
   }
+  // Chip belum ada harga: isi nama barang, fokus ke kolom harga. Harga diketik terus pencet "Tambah Harga".
+  function pickNoPriceFav(name){
+    $('rushName').value=name;
+    $('rushPrice').value='';
+    renderRush();
+    showToast('Isi harga '+name+', terus pencet Tambah Harga');
+    var el=$('rushPrice'); el.focus();
+  }
+
   function renderPriceChips(){
     var box=$('priceChips'); if(box.childNodes.length) return;
     QUICK_PRICES.forEach(function(p){
@@ -1280,8 +1407,8 @@
   // pilih nama langganan dari saran → harga terakhir keisi otomatis
   $('rushName').addEventListener('change',function(){
     var v=$('rushName').value.trim().toLowerCase(); if(!v || getMoney('rushPrice')) return;
-    var f=favorites().filter(function(x){ return x.name.toLowerCase()===v; })[0];
-    if(f){ setMoney('rushPrice',f.price); renderRush(); $('rushPrice').focus(); $('rushPrice').select(); }
+    var f=favList().filter(function(x){ return normName(x.name)===normName(v); })[0];
+    if(f && f.price){ setMoney('rushPrice',f.price); renderRush(); $('rushPrice').focus(); $('rushPrice').select(); }
   });
   $('rushPrice').addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); addRushItem(); } });
   $('rushPaid').addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); if(!$('btnRushSave').disabled) $('btnRushSave').click(); } });
@@ -1732,8 +1859,94 @@
 
   // sinkron antar tab
   window.addEventListener('storage',function(e){
-    if(e.key===KEY_TX||e.key===KEY_LACI){ loadData(); setLaciInputs(); render(); renderFavs(); }
+    if(e.key===KEY_TX||e.key===KEY_LACI||e.key===KEY_LANGGANAN){ loadData(); loadLangganan(); setLaciInputs(); render(); renderFavs(); }
   });
+
+  /* ================= Atur Barang Langganan (ubah nama/harga, hapus, tambah) ================= */
+  var favModalReturn=null, favEditTarget=null; // favEditTarget: {key} barang yg diubah, null = tambah baru
+  function openFavModal(){
+    favModalReturn=document.activeElement;
+    showFavListView();
+    $('favModal').classList.add('open'); syncLayers();
+    setTimeout(function(){ $('btnFavDone').focus(); },40);
+  }
+  function closeFavModal(){
+    $('favModal').classList.remove('open'); syncLayers(); renderFavs();
+    if(favModalReturn && favModalReturn.focus && document.contains(favModalReturn)) favModalReturn.focus();
+  }
+  function showFavListView(){
+    $('favEditView').hidden=true; $('favListView').hidden=false;
+    renderFavManageList();
+  }
+  function renderFavManageList(){
+    var box=$('favManageList'); box.innerHTML='';
+    var list=favList();
+    if(!list.length){ var e=document.createElement('div'); e.className='fm-empty'; e.textContent='Belum ada barang langganan. Pencet "Tambah Barang".'; box.appendChild(e); return; }
+    list.forEach(function(f){
+      var row=document.createElement('div'); row.className='fm-row';
+      var info=document.createElement('div'); info.className='fm-info';
+      var nm=document.createElement('div'); nm.className='fm-name'; nm.textContent=f.name;
+      var pr=document.createElement('div'); pr.className='fm-price'+(f.price?'':' none'); pr.textContent=f.price?formatRp(f.price):'Belum ada harga';
+      info.appendChild(nm); info.appendChild(pr);
+      var ed=document.createElement('button'); ed.type='button'; ed.className='fm-btn edit'; ed.textContent='Ubah'; ed.setAttribute('aria-label','Ubah '+f.name);
+      ed.addEventListener('click',function(){ openFavEdit(f); });
+      var del=document.createElement('button'); del.type='button'; del.className='fm-btn del'; del.innerHTML='<svg class="ico" aria-hidden="true"><use href="#i-trash"/></svg>'; del.setAttribute('aria-label','Hapus '+f.name);
+      del.addEventListener('click',function(){
+        askConfirm({title:'Hapus dari Barang Langganan?', text:'"'+f.name+'" bakal dihapus dari daftar Barang Langganan. Catatan penjualan yang udah ada nggak ikut kehapus.', ok:'Hapus', onOk:function(){
+          deleteFav(f); showFavListView(); showToast('Barang langganan dihapus');
+        }});
+      });
+      row.appendChild(info); row.appendChild(ed); row.appendChild(del);
+      box.appendChild(row);
+    });
+  }
+  function openFavEdit(f){
+    favEditTarget = f ? {key:normName(f.name)} : null;
+    $('favEditTitle').textContent = f ? 'Ubah Barang' : 'Tambah Barang';
+    $('favEditName').value = f ? f.name : '';
+    setMoney('favEditPrice', f && f.price ? f.price : 0);
+    $('favListView').hidden=true; $('favEditView').hidden=false;
+    setTimeout(function(){ (f ? $('favEditPrice') : $('favEditName')).focus(); },40);
+  }
+  function saveFavEdit(){
+    var name=$('favEditName').value.trim().replace(/\s+/g,' ');
+    if(!name){ showToast('Isi nama barangnya dulu'); $('favEditName').focus(); return; }
+    var price=getMoney('favEditPrice'); price = price>0 ? Math.round(price) : null;
+    var k=normName(name);
+    var dup=favList().some(function(f){ return normName(f.name)===k && (!favEditTarget || normName(f.name)!==favEditTarget.key); });
+    if(dup){ showToast('Nama itu udah ada di Barang Langganan'); $('favEditName').focus(); return; }
+    if(favEditTarget){
+      var oldKey=favEditTarget.key;
+      var idx=-1; langg.pinned.forEach(function(p,i){ if(normName(p.name)===oldKey) idx=i; });
+      if(idx>=0){ langg.pinned[idx]={name:name, price:price}; }
+      else {
+        // barang dari riwayat: dijadiin barang yang diatur sendiri (ditaruh paling atas), nama lama disembunyiin dari riwayat
+        langg.pinned.unshift({name:name, price:price});
+        if(langg.hidden.indexOf(oldKey)<0) langg.hidden.push(oldKey);
+      }
+      if(k!==oldKey && langg.hidden.indexOf(oldKey)<0) langg.hidden.push(oldKey);
+    } else {
+      langg.pinned.push({name:name, price:price});
+    }
+    // kalau nama baru sebelumnya disembunyiin, munculin lagi
+    langg.hidden=langg.hidden.filter(function(h){ return h!==k; });
+    saveLangganan(); renderFavs();
+    showFavListView();
+    showToast(favEditTarget?'Barang langganan diubah ✓':'Barang langganan ditambah ✓');
+  }
+  function deleteFav(f){
+    var k=normName(f.name);
+    langg.pinned=langg.pinned.filter(function(p){ return normName(p.name)!==k; });
+    if(langg.hidden.indexOf(k)<0) langg.hidden.push(k);
+    saveLangganan(); renderFavs();
+  }
+  $('btnManageFav').addEventListener('click',openFavModal);
+  $('btnFavDone').addEventListener('click',closeFavModal);
+  $('btnFavAdd').addEventListener('click',function(){ openFavEdit(null); });
+  $('btnFavEditCancel').addEventListener('click',showFavListView);
+  $('btnFavEditSave').addEventListener('click',saveFavEdit);
+  $('favEditPrice').addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); saveFavEdit(); } });
+  $('favEditName').addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); $('favEditPrice').focus(); } });
 
   /* ================= Bottom nav (v3): lompat ke bagian + tombol Kasir di tengah ================= */
   (function(){
@@ -1777,7 +1990,7 @@
 
   /* ================= Mulai ================= */
   window.matchMedia && matchMedia('(prefers-color-scheme: dark)').addEventListener && matchMedia('(prefers-color-scheme: dark)').addEventListener('change',applyTheme);
-  applyTheme(); loadData(); updateSavePill();
+  applyTheme(); loadData(); loadLangganan(); seedDefaultLangganan(); updateSavePill();
   refreshDateLabels(); setLaciInputs(); render(); renderRush(); syncLayers();
   window.__warung={get all(){return allTx;},get today(){return transactions;}}; // buat debugging/tes
 })();
