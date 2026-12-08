@@ -439,6 +439,40 @@
   .fm-search{margin:0 0 10px}
   .fm-search[hidden]{display:none}
   .fm-list{max-height:46vh;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-right:2px}
+
+  /* ================= Panel produk Barang Langganan (grid, scroll vertikal di dalam panel) ================= */
+  .prod-panel{margin-top:14px;border:1.5px solid var(--line);border-radius:20px;background:var(--glass);padding:10px 10px 8px;box-shadow:var(--shadow)}
+  .prod-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 4px}
+  .prod-head .chip-title{margin:0}
+  .prod-count{flex:none;font-size:12px;font-weight:800;color:var(--muted);background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-variant-numeric:tabular-nums}
+  .prod-search{position:relative;margin-top:8px}
+  .prod-search .si{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--muted);display:flex;pointer-events:none}
+  .prod-search .si .ico{width:18px;height:18px}
+  .prod-search input{padding:8px 46px 8px 38px;min-height:44px;border-radius:14px;font-size:15px;font-weight:600;background:var(--card)}
+  .prod-search input::-webkit-search-cancel-button{display:none}
+  .prod-clear{position:absolute;right:2px;top:50%;transform:translateY(-50%);width:44px;height:44px;border:none;background:transparent;color:var(--muted);font-size:16px;font-weight:800;cursor:pointer;border-radius:12px}
+  .prod-clear[hidden]{display:none}
+  .prod-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin-top:8px;max-height:168px;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:2px 6px 2px 2px;scrollbar-width:thin;scrollbar-color:var(--orange-line) transparent}
+  .prod-grid::-webkit-scrollbar{width:8px}
+  .prod-grid::-webkit-scrollbar-thumb{background:var(--orange-line);border-radius:999px}
+  .prod-grid::-webkit-scrollbar-track{background:transparent}
+  .prod-grid .chip{min-height:44px;padding:6px 12px;border-radius:14px;display:flex;align-items:center;justify-content:space-between;gap:6px;text-align:left;font-size:14px;line-height:1.2;min-width:0}
+  .prod-grid .chip b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;margin-right:0}
+  .prod-grid .chip .pr{flex:none;font-weight:800;font-variant-numeric:tabular-nums;color:var(--orange)}
+  .prod-grid .chip .np{flex:none;margin-left:0}
+  .prod-grid .chip.fav::after{content:none}
+  .prod-empty{padding:14px 6px;text-align:center;color:var(--muted);font-size:14px;font-weight:600}
+  .prod-empty[hidden]{display:none}
+  @media (min-width:700px){ .prod-grid{grid-template-columns:repeat(auto-fill,minmax(170px,1fr));max-height:176px} }
+  .btn-danger-soft{color:var(--red);border-color:var(--red-line)}
+  .prod-search[hidden]{display:none}
+  /* HP: nama di atas, harga di bawah -> nama barang kebaca penuh, gak kepotong "Barang …" */
+  @media (max-width:480px){
+    .prod-grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr));max-height:196px}
+    .prod-grid .chip{flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;padding:6px 10px;min-height:56px}
+    .prod-grid .chip b{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;width:100%}
+  }
+  @media (max-width:480px){ .prod-head .chip-title{font-size:11px} }
 /* Plus Jakarta Sans (OFL) — file woff2 yang sama persis kayak yang dikirim Google Fonts, disimpen lokal biar jalan offline */
 @font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:400 800;font-display:swap;src:url(./fonts/pjs-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:400 800;font-display:swap;src:url(./fonts/pjs-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
@@ -695,11 +729,19 @@
     <div class="today-strip" id="rushStrip" aria-live="off"></div>
     <div class="rush-sub" id="rushDateNote">Isi harga aja — nama barang <b>opsional</b>. Habis itu pencet <b>Simpan ke Rekap</b>.</div>
 
-    <div id="favWrap" style="display:none">
-      <div class="fav-head">
-        <div class="chip-title">⭐ Barang Langganan — sekali tap langsung masuk</div>
+    <div class="prod-panel" id="favWrap" style="display:none">
+      <div class="prod-head">
+        <div class="chip-title">⭐ Barang Langganan <span style="font-weight:600;text-transform:none;letter-spacing:0">· sekali tap langsung masuk</span></div>
+        <span class="prod-count" id="favCount"></span>
       </div>
-      <div class="chips fav-scroll" id="favChips"></div>
+      <div class="prod-search">
+        <span class="si" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg></span>
+        <input type="search" id="favSearch" placeholder="Cari barang…" aria-label="Cari barang langganan" autocomplete="off" enterkeyhint="done" />
+        <button type="button" class="prod-clear" id="btnFavSearchClear" aria-label="Hapus pencarian" hidden>✕</button>
+      </div>
+      <div class="prod-grid" id="favChips" role="group" aria-label="Daftar barang langganan"></div>
+      <div class="prod-empty" id="favNoMatch" hidden>Nggak ada barang yang cocok.</div>
+      <div class="prod-empty" id="favEmptyAll" hidden>Belum ada barang — otomatis keisi pas kamu simpan transaksi, atau tambah di Atur.</div>
     </div>
 
     <label for="rushName">Nama Barang <span style="font-weight:600">(boleh kosong)</span></label>
@@ -881,6 +923,7 @@
       <p class="small" style="margin:0 0 12px">Ubah nama atau harga, hapus, atau tambah barang. Harga yang masih kosong bisa diisi kapan aja.</p>
       <input type="search" id="favManageSearch" class="fm-search" placeholder="Cari barang…" aria-label="Cari barang langganan" autocomplete="off" hidden />
       <div class="fm-list" id="favManageList"></div>
+      <button class="btn btn-secondary btn-sm btn-danger-soft" id="btnFavClearAll" type="button" style="margin-top:10px"><svg class="ico" aria-hidden="true"><use href="#i-trash"/></svg> Hapus Semua</button>
       <button class="btn btn-secondary btn-sm" id="btnFavAdd" type="button" style="margin-top:10px"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg> Tambah Barang</button>
       <button class="btn btn-primary" id="btnFavDone" type="button" style="margin-top:10px">Selesai</button>
     </div>
@@ -1320,12 +1363,6 @@
       var pr=p.price; if(!pr && !p.noPrice && auto[k] && auto[k].price) pr=auto[k].price;
       out.push({name:p.name, price:pr||null, pinned:true, used:p.used||0});
     });
-    favorites().forEach(function(f){
-      var k=normName(f.name);
-      if(seen[k] || langg.hidden.indexOf(k)>=0) return;
-      seen[k]=1;
-      out.push({name:f.name, price:f.price, pinned:false, used:0});
-    });
     // paling baru dipakai duluan (stabil: yang belum pernah dipakai tetep urutan semula)
     var lu=lastUsedTimes();
     out.forEach(function(f,i){ f._i=i; f._t=Math.max(f.used||0, lu[normName(f.name)]||0); });
@@ -1373,33 +1410,62 @@
     return added[0]+' + '+(added.length-1)+' barang lain masuk daftar barang';
   }
 
-  // Pasang 3 bawaan SEKALI. Nggak nimpa / nggak dobel sama barang yang udah ada (diatur sendiri atau dari riwayat).
-  function seedDefaultLangganan(){
-    if(sGet(KEY_SEEDED)) return false;
-    var have={};
-    langg.pinned.forEach(function(p){ have[normName(p.name)]=1; });
-    langg.hidden.forEach(function(h){ have[normName(h)]=1; }); // udah pernah dihapus -> jangan dipasang lagi
-    var changed=false;
-    DEFAULT_LANGGANAN.forEach(function(n){
-      var k=normName(n); if(have[k]) return;
-      langg.pinned.push({name:n, price:null}); have[k]=1; changed=true;
-    });
-    if(changed && !saveLangganan()) return false; // gagal nyimpen -> coba lagi lain kali
-    sSet(KEY_SEEDED,'1');
-    return changed;
+  // Bawaan (Bensin 1 Liter, Marlboro Keteng, Mie) UDAH NGGAK dipasang lagi (permintaan Kaa: daftar dikosongin,
+  // keisi otomatis dari transaksi atau dari Atur). Fungsi dibiarin kosong biar pemanggil lama aman.
+  function seedDefaultLangganan(){ return false; }
+  /* ====== Kosongin daftar Barang Langganan sekali (migrasi) ======
+     Daftar (pinned) + daftar "pernah dihapus" (hidden) dikosongin, biar nama bisa masuk lagi otomatis pas dijual.
+     Catatan transaksi / rekap NGGAK disentuh. */
+  var KEY_CLEARED='warung.v2.langgananCleared1';
+  function clearAllLangganan(){
+    langg={pinned:[],hidden:[]};
+    saveLangganan();
+    refreshFavOrder();
   }
-  function renderFavs(){
-    var fav=favList();
+  function migrateClearLangganan(){
+    if(sGet(KEY_CLEARED)) return false;
+    // Tandai DULU, baru kosongin: kalau penyimpanan gagal / tab ketutup di tengah, daftar nggak pernah dikosongin dua kali.
+    if(!sSet(KEY_CLEARED,'1')) return false;
+    langg={pinned:[],hidden:[]};
+    saveLangganan();
+    sSet(KEY_SEEDED,'1'); // jaga-jaga kalau versi lama kebuka lagi, bawaan nggak dipasang
+    return true;
+  }
+
+  // Urutan panel produk: dibekukan selama Kasir Cepat kebuka biar chip nggak loncat-loncat pas ditap.
+  // Urutan baru (paling baru dipakai duluan) dipasang pas buka Kasir Cepat, habis Simpan, atau daftar diubah di Atur.
+  var favOrder=null;
+  function refreshFavOrder(){
+    favOrder=favList().map(function(f){ return normName(f.name); });
+  }
+  function orderedFavs(){
+    var list=favList(), pos={};
+    if(favOrder) favOrder.forEach(function(k,i){ pos[k]=i; });
+    var known=[], fresh=[];
+    list.forEach(function(f){ var k=normName(f.name); if(favOrder && Object.prototype.hasOwnProperty.call(pos,k)) known.push(f); else fresh.push(f); });
+    known.sort(function(x,y){ return pos[normName(x.name)]-pos[normName(y.name)]; });
+    return known.concat(fresh); // barang baru (misal ditambah di Atur) ditaruh di belakang, nggak nggeser yang lain
+  }
+  function favMatches(f,q){ return !q || normName(f.name).indexOf(q)>=0; }
+  function renderFavs(keepScroll){
+    var fav=orderedFavs();
     var dl=$('nameList'); dl.innerHTML='';
     fav.slice(0,40).forEach(function(f){ var o=document.createElement('option'); o.value=f.name; dl.appendChild(o); });
-    var box=$('favChips'); box.innerHTML='';
-    $('favWrap').style.display='block'; // tombol "Atur" tetap ada walau daftar kosong
+    var box=$('favChips'), st=keepScroll?box.scrollTop:0;
+    var q=normName($('favSearch').value);
+    $('btnFavSearchClear').hidden=!$('favSearch').value;
+    box.innerHTML='';
+    $('favWrap').style.display='block';
+    var shown=0;
     fav.forEach(function(f){
+      if(!favMatches(f,q)) return;
+      shown++;
       var b=document.createElement('button'); b.type='button'; b.className='chip fav'+(f.price?'':' noprice');
       var nm=document.createElement('b'); nm.textContent=f.name;
       b.appendChild(nm);
       if(f.price){
-        b.appendChild(document.createTextNode(' '+formatDigits(f.price)));
+        var pr=document.createElement('span'); pr.className='pr'; pr.textContent=formatDigits(f.price);
+        b.appendChild(pr);
         b.setAttribute('aria-label','Tambah '+f.name+' '+formatRp(f.price));
         b.addEventListener('click',function(){ pushRushItem(f.name,f.price,false,getQty(),true); });
       } else {
@@ -1410,7 +1476,29 @@
       }
       box.appendChild(b);
     });
+    box.hidden = shown===0;
+    $('favNoMatch').hidden = !(shown===0 && !!q);
+    $('favEmptyAll').hidden = !(fav.length===0);
+    document.querySelector('.prod-search').hidden = fav.length===0;
+    $('favCount').textContent = q ? (shown+' dari '+fav.length+' barang') : (fav.length+' barang');
+    box.scrollTop=st;
   }
+  function clearFavSearch(focus){
+    $('favSearch').value=''; renderFavs(false);
+    if(focus) $('favSearch').focus();
+  }
+  $('favSearch').addEventListener('input',function(){ renderFavs(false); $('favChips').scrollTop=0; });
+  $('btnFavSearchClear').addEventListener('click',function(){ clearFavSearch(true); });
+  // Enter di kotak cari: tambahin hasil pertama (atau satu-satunya), terus kosongin pencarian
+  $('favSearch').addEventListener('keydown',function(e){
+    if(e.key==='Enter'){
+      e.preventDefault();
+      var first=$('favChips').querySelector('.chip');
+      if(first && $('favSearch').value.trim()){ first.click(); clearFavSearch(false); }
+    } else if(e.key==='Escape' && $('favSearch').value){
+      e.preventDefault(); e.stopPropagation(); clearFavSearch(false);
+    }
+  });
   // Chip belum ada harga: isi nama barang, fokus ke kolom harga. Harga diketik terus pencet "Tambah Harga".
   function pickNoPriceFav(name){
     $('rushName').value=name;
@@ -1584,7 +1672,8 @@
   function openRush(){
     rushReturn=document.activeElement;
     $('rushMode').classList.add('open'); $('rushMode').setAttribute('aria-hidden','false');
-    syncLayers(); renderFavs(); renderPriceChips(); renderRush();
+    syncLayers();
+    refreshFavOrder(); $('favSearch').value=''; renderFavs(false); renderPriceChips(); renderRush();
     setTimeout(function(){ $('rushPrice').focus(); },50);
   }
   function closeRush(){
@@ -1646,7 +1735,7 @@
       items:rushItems.map(function(it){ var r={name:it.name,price:it.price}; if(itemQty(it)>1) r.qty=itemQty(it); return r; }),time:stampNow()});
     var saved=persist();
     var back=(payMethod==='tunai')?paid-sum:0;
-    clearRush(); render(); renderFavs(); haptic(25);
+    clearRush(); render(); refreshFavOrder(); $('favSearch').value=''; renderFavs(false); haptic(25);
     lastSaveSnap=before;
     $('rushSavedText').textContent='✓ Tersimpan: '+formatRp(sum)+' ('+(payMethod==='qris'?'QRIS':'Tunai'+(back>0?', kembali '+formatRp(back):''))+')';
     var lt=langgananAddedText(addedLangg);
@@ -1666,7 +1755,7 @@
   });
   $('btnRushUndo').addEventListener('click',function(){
     if(!lastSaveSnap) return;
-    var s=lastSaveSnap; hideRushSaved(); restore(s); renderFavs();
+    var s=lastSaveSnap; hideRushSaved(); restore(s); refreshFavOrder(); renderFavs(true);
   });
 
   /* ================= Menu Rekap ================= */
@@ -2101,7 +2190,7 @@
           allTx=allTx.concat(fresh).sort(function(a,b){return a.time-b.time;});
           if(data && data.laci && typeof data.laci==='object'){ Object.keys(data.laci).forEach(function(k){ if(!laciData[k] && /^\d{4}-\d{2}-\d{2}$/.test(k)) laciData[k]=data.laci[k]; }); }
           var addedL=mergeLanggananFromBackup(incL);
-          persist(); setLaciInputs(); render(); renderFavs();
+          persist(); setLaciInputs(); render(); refreshFavOrder(); renderFavs(true);
           showToast(fresh.length+' catatan dipulihkan ✓'+(addedL?' • '+addedL+' barang langganan ditambah':''),'Batalkan',function(){ restore(snap); });
         }
       });
@@ -2115,7 +2204,7 @@
 
   // sinkron antar tab
   window.addEventListener('storage',function(e){
-    if(e.key===KEY_TX||e.key===KEY_LACI||e.key===KEY_LANGGANAN){ loadData(); loadLangganan(); setLaciInputs(); render(); renderFavs(); }
+    if(e.key===KEY_TX||e.key===KEY_LACI||e.key===KEY_LANGGANAN){ loadData(); loadLangganan(); setLaciInputs(); render(); refreshFavOrder(); renderFavs(true); }
   });
 
   /* ================= Atur Barang Langganan (ubah nama/harga, hapus, tambah) ================= */
@@ -2128,7 +2217,7 @@
     setTimeout(function(){ $('btnFavDone').focus(); },40);
   }
   function closeFavModal(){
-    $('favModal').classList.remove('open'); syncLayers(); renderFavs();
+    $('favModal').classList.remove('open'); syncLayers(); refreshFavOrder(); renderFavs(true);
     if(favModalReturn && favModalReturn.focus && document.contains(favModalReturn)) favModalReturn.focus();
   }
   function showFavListView(){
@@ -2193,7 +2282,7 @@
     }
     // kalau nama baru sebelumnya disembunyiin, munculin lagi
     langg.hidden=langg.hidden.filter(function(h){ return h!==k; });
-    saveLangganan(); renderFavs();
+    saveLangganan(); refreshFavOrder(); renderFavs(true);
     showFavListView();
     showToast(favEditTarget?'Barang langganan diubah ✓':'Barang langganan ditambah ✓');
   }
@@ -2201,11 +2290,21 @@
     var k=normName(f.name);
     langg.pinned=langg.pinned.filter(function(p){ return normName(p.name)!==k; });
     if(langg.hidden.indexOf(k)<0) langg.hidden.push(k);
-    saveLangganan(); renderFavs();
+    saveLangganan(); refreshFavOrder(); renderFavs(true);
   }
   $('btnManageFav').addEventListener('click',openFavModal);
   $('btnFavDone').addEventListener('click',closeFavModal);
   $('btnFavAdd').addEventListener('click',function(){ openFavEdit(null); });
+  $('btnFavClearAll').addEventListener('click',function(){
+    if(!langg.pinned.length && !langg.hidden.length){ showToast('Daftar barang langganan udah kosong'); return; }
+    askConfirm({title:'Hapus semua Barang Langganan?', text:'Semua barang di daftar Barang Langganan bakal dihapus. Catatan transaksi & rekap nggak ikut kehapus. Habis ini daftar keisi lagi otomatis dari transaksi yang kamu simpan, atau tambah sendiri di Atur.', ok:'Hapus Semua', onOk:function(){
+      var snap={langg:JSON.parse(JSON.stringify(langg))};
+      clearAllLangganan(); renderFavs(false);
+      $('favManageSearch').value=''; showFavListView();
+      showToast('Daftar barang langganan dikosongin','Batalkan',function(){ langg=snap.langg; saveLangganan(); refreshFavOrder(); renderFavs(false); showFavListView(); });
+    }});
+  });
+
   $('favManageSearch').addEventListener('input',renderFavManageList);
   $('btnFavEditCancel').addEventListener('click',showFavListView);
   $('btnFavEditSave').addEventListener('click',saveFavEdit);
@@ -2254,7 +2353,9 @@
 
   /* ================= Mulai ================= */
   window.matchMedia && matchMedia('(prefers-color-scheme: dark)').addEventListener && matchMedia('(prefers-color-scheme: dark)').addEventListener('change',applyTheme);
-  applyTheme(); loadData(); loadLangganan(); seedDefaultLangganan(); updateSavePill(); setQty(1);
+  applyTheme(); loadData(); loadLangganan(); migrateClearLangganan(); updateSavePill(); setQty(1);
+  // Minta browser biar data (catatan + daftar barang) nggak dibuang otomatis pas penyimpanan penuh.
+  try{ if(navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function(){}); }catch(e){}
   refreshDateLabels(); setLaciInputs(); render(); renderRush(); syncLayers();
   window.__warung={get all(){return allTx;},get today(){return transactions;}}; // buat debugging/tes
 })();
