@@ -2,7 +2,7 @@
    - Cache berversi: ganti VERSI tiap kali rilis baru -> cache lama dibuang pas activate.
    - Semua file app di-precache pas install, jadi offline penuh (termasuk font).
    - Update: SW baru nunggu ("waiting") sampai user ketuk toast "Versi baru tersedia". */
-var VERSI = '1.0.0-3c755404';
+var VERSI = '1.0.0-c952325b';
 var PREFIX = 'warung-pwa-';
 var CACHE = PREFIX + VERSI;
 var PRECACHE = [
