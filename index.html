@@ -385,6 +385,52 @@
   .fm-btn .ico{width:20px;height:20px}
   .fm-empty{padding:14px;text-align:center;color:var(--muted);font-size:14px}
   #favModal{z-index:150} /* di bawah dialog konfirmasi (200) biar konfirmasi hapus keliatan */
+
+  /* ================= Kasir Cepat: header sticky solid + tombol Atur di header ================= */
+  .rush-top{background:var(--veil-strong);border-bottom:1px solid var(--line);margin:0 -16px 8px;padding:14px 16px 10px}
+  .rush-top-actions{display:flex;gap:8px;flex-shrink:0;align-items:center}
+  .rush-top-actions .fav-manage{background:var(--card)}
+
+  /* ================= Jumlah (qty) stepper ================= */
+  .qty-block{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px}
+  .qty-block .qty-label{margin:0;font-size:14.5px;font-weight:800}
+  .qty-stepper{display:flex;align-items:center;gap:8px}
+  .qty-btn{min-width:64px;height:60px;border-radius:18px;border:1.5px solid var(--line);background:var(--card);color:var(--text);font:inherit;font-size:28px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow)}
+  .qty-btn.plus{background:var(--orange-light);border-color:var(--orange-line);color:var(--orange);font-size:24px}
+  .qty-btn:active{transform:scale(.94)}
+  .qty-btn:disabled{opacity:.4;cursor:default}
+  .qty-input{width:84px!important;height:60px;text-align:center;font-size:28px;font-weight:800;border-radius:18px;font-variant-numeric:tabular-nums;background:var(--card)!important}
+  .line-preview{margin-top:10px;text-align:center;font-size:17px;font-weight:800;color:var(--text);min-height:24px;font-variant-numeric:tabular-nums}
+  .line-preview b{color:var(--green-dark)}
+  .rush-pending{margin-top:6px;font-size:12.5px;font-weight:700;color:#FFF3C4}
+
+  /* ================= Daftar barang yang udah dimasukin (baris + qty) ================= */
+  .rush-chain{display:flex;flex-direction:column;flex-wrap:nowrap;gap:8px;padding:10px}
+  .rush .calc-chip.line{display:flex;width:100%;border-radius:16px;padding:8px 8px 8px 14px;gap:8px;justify-content:space-between}
+  .line-info{flex:1;min-width:0}
+  .line-name{font-weight:800;font-size:15px;overflow-wrap:anywhere}
+  .line-calc{font-size:13px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+  .line-calc b{color:var(--text)}
+  .line-qty{display:flex;align-items:center;gap:4px;flex:none}
+  .lq-btn{width:44px;height:44px;min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--card2);color:var(--text);font:inherit;font-size:22px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center}
+  .lq-btn:active{transform:scale(.92)}
+  .lq-n{min-width:30px;text-align:center;font-weight:800;font-size:18px;font-variant-numeric:tabular-nums}
+  .rush .calc-chip.line .calc-del{width:44px;height:44px;min-height:44px;border-radius:12px}
+
+  .rush-title{white-space:nowrap}
+  .line-calc{white-space:nowrap}
+  @media (max-width:420px){
+    .rush-title{font-size:23px;gap:8px}
+    .rush-title .hi{width:36px;height:36px}
+    .rush-sub{font-size:12.5px}
+    .rush-top-actions .fav-manage{padding:6px 11px}
+    .rush-exit{padding:10px 12px}
+    .rush .calc-chip.line{flex-wrap:wrap}
+    .rush .calc-chip.line .line-info{flex:1 1 100%}
+    .rush .calc-chip.line .line-qty{margin-left:auto}
+  }
+  .rush .rush-sub{margin:2px 0 6px}
+  .rush-pending{white-space:normal}
 /* Plus Jakarta Sans (OFL) — file woff2 yang sama persis kayak yang dikirim Google Fonts, disimpen lokal biar jalan offline */
 @font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:400 800;font-display:swap;src:url(./fonts/pjs-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:400 800;font-display:swap;src:url(./fonts/pjs-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
@@ -477,13 +523,13 @@
     </div>
     <div class="s-card">
       <div class="s-ic" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-receipt"/></svg></div>
-      <div class="label">Kali Jualan</div>
+      <div class="label">Transaksi</div>
       <div class="value" id="sumTx">0</div>
-      <div class="sub" id="sumTxSub">kali hari ini</div>
+      <div class="sub" id="sumTxSub">transaksi hari ini</div>
     </div>
     <div class="s-card">
       <div class="s-ic o" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-box"/></svg></div>
-      <div class="label">Barang Laku</div>
+      <div class="label">Barang Terjual</div>
       <div class="value" id="sumQty">0</div>
       <div class="sub">bungkus / pcs / item</div>
     </div>
@@ -491,7 +537,7 @@
       <div class="s-ic" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-avg"/></svg></div>
       <div class="label">Rata-rata</div>
       <div class="value" id="sumAvg">Rp0</div>
-      <div class="sub">per jualan</div>
+      <div class="sub">per transaksi</div>
     </div>
   </section>
 
@@ -516,7 +562,7 @@
   <section class="card" id="chartCard">
     <div class="card-head">
       <div>
-        <h2><span class="hi" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-chart"/></svg></span>Grafik Jualan</h2>
+        <h2><span class="hi" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-chart"/></svg></span>Grafik Penjualan</h2>
         <p class="desc" id="chartDesc">Tap batang buat pindah ke tanggal itu.</p>
       </div>
       <div class="seg" role="group" aria-label="Jenis grafik">
@@ -524,7 +570,7 @@
         <button type="button" id="chartHour" aria-pressed="false">Per Jam</button>
       </div>
     </div>
-    <div class="bars" id="bars" role="img" aria-label="Grafik jualan"></div>
+    <div class="bars" id="bars" role="img" aria-label="Grafik penjualan"></div>
     <div class="chart-legend"><span><i style="background:var(--green-solid)"></i>Tunai</span><span><i style="background:var(--qris-solid)"></i>QRIS</span></div>
     <div class="chart-insight" id="chartInsight"></div>
   </section>
@@ -553,8 +599,8 @@
 
   <!-- REKAP PER BARANG -->
   <section class="card" id="rekapCard" style="display:none">
-    <h2><span class="hi o" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-bars"/></svg></span>Barang Apa Aja yang Laku</h2>
-    <p class="desc">Ini yang paling penting pas tutup warung — barang apa aja yang laku &amp; berapa uangnya.</p>
+    <h2><span class="hi o" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-bars"/></svg></span>Barang Apa Aja yang Terjual</h2>
+    <p class="desc">Ini yang paling penting pas tutup warung — barang apa aja yang terjual &amp; berapa uangnya.</p>
     <table class="vtable"><thead><tr><th>Barang</th><th>Jumlah</th><th>Uang</th></tr></thead><tbody id="rekapList"></tbody></table>
     <div class="big-banner"><div class="bl">Total Semua</div><div class="bt" id="rekapTotal">Rp0</div></div>
   </section>
@@ -562,12 +608,12 @@
   <!-- CLOSING -->
   <section class="card" id="closingCard">
     <h2><span class="hi" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg></span>Tutup Warung — Rekap Terakhir</h2>
-    <p class="desc">Kalau jualan udah selesai, cek total besar di bawah, samakan sama uang di laci, lalu salin rekapnya.</p>
+    <p class="desc">Kalau udah selesai jualan, cek total besar di bawah, samakan sama uang di laci, lalu salin rekapnya.</p>
     <div class="closing-box">
       <div class="clabel">Total Uang Masuk</div>
       <div class="ctotal" id="closingTotal">Rp0</div>
       <div class="terbilang on-dark" id="closingTerbilang" aria-live="polite"></div>
-      <div class="csub" id="closingSub">0 kali jualan • 0 barang laku</div>
+      <div class="csub" id="closingSub">0 transaksi • 0 barang terjual</div>
       <div class="closing-breakdown">
         <div class="break-card">
           <div class="break-label">💵 Tunai — Setor ke Owner</div>
@@ -632,16 +678,18 @@
     <div class="rush-top">
       <div>
         <div class="rush-title" id="rushTitle"><span class="hi o" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-bolt"/></svg></span>Kasir Cepat</div>
-        <div class="rush-sub" id="rushDateNote">Isi harga aja — nama barang <b>opsional</b>. Habis itu pencet <b>Simpan ke Rekap</b>.</div>
       </div>
-      <button class="rush-exit" id="btnCloseRush" type="button">✕ Keluar</button>
+      <div class="rush-top-actions">
+        <button type="button" class="fav-manage" id="btnManageFav" aria-label="Atur Barang Langganan"><svg class="ico" aria-hidden="true"><use href="#i-gear"/></svg> Atur</button>
+        <button class="rush-exit" id="btnCloseRush" type="button">✕ Keluar</button>
+      </div>
     </div>
     <div class="today-strip" id="rushStrip" aria-live="off"></div>
+    <div class="rush-sub" id="rushDateNote">Isi harga aja — nama barang <b>opsional</b>. Habis itu pencet <b>Simpan ke Rekap</b>.</div>
 
     <div id="favWrap" style="display:none">
       <div class="fav-head">
         <div class="chip-title">⭐ Barang Langganan — sekali tap langsung masuk</div>
-        <button type="button" class="fav-manage" id="btnManageFav"><svg class="ico" aria-hidden="true"><use href="#i-gear"/></svg> Atur</button>
       </div>
       <div class="chips" id="favChips"></div>
     </div>
@@ -653,6 +701,16 @@
     <label for="rushPrice">Harga Barang</label>
     <input class="rush-price" id="rushPrice" type="text" inputmode="numeric" autocomplete="off" placeholder="Contoh: 36.000" />
     <div class="terbilang-live" id="rushPriceWords" aria-live="polite"></div>
+
+    <div class="qty-block">
+      <label for="rushQty" class="qty-label">Jumlah</label>
+      <div class="qty-stepper" role="group" aria-label="Jumlah barang">
+        <button type="button" class="qty-btn" id="btnQtyMinus" aria-label="Kurangi jumlah">−</button>
+        <input class="qty-input" id="rushQty" type="text" inputmode="numeric" autocomplete="off" value="1" aria-label="Jumlah" />
+        <button type="button" class="qty-btn plus" id="btnQtyPlus" aria-label="Tambah jumlah satu">+1</button>
+      </div>
+    </div>
+    <div class="line-preview" id="rushLinePreview" aria-live="polite"></div>
     <button class="btn btn-primary rush-add" id="btnRushAdd" type="button"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg> Tambah Harga</button>
 
     <div class="chip-title">Harga Cepat — tap langsung ditambah</div>
@@ -666,6 +724,7 @@
       <div class="rush-total-label">Total Belanja</div>
       <div class="rush-total-value" id="rushTotal">Rp0</div>
       <div class="rush-count" id="rushCount">Belum ada harga</div>
+      <div class="rush-pending" id="rushPending" style="display:none"></div>
       <div class="terbilang on-dark" id="rushTerbilang" aria-live="polite"></div>
     </div>
 
@@ -684,7 +743,7 @@
       <div class="terbilang" id="rushChangeWords" aria-live="polite"></div>
     </div>
 
-    <button class="btn btn-primary rush-save" id="btnRushSave" type="button"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> Jualan Berhasil — Simpan ke Rekap</button>
+    <button class="btn btn-primary rush-save" id="btnRushSave" type="button"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> Simpan ke Rekap</button>
     <div class="rush-block-note" id="rushBlockNote" role="alert"></div>
     <div class="rush-saved" id="rushSaved" style="display:none"><span id="rushSavedText"></span><button type="button" id="btnRushUndo">↩ Batalkan</button></div>
 
@@ -708,7 +767,7 @@
       <div class="clabel">Rekap Terakhir — Total Uang Masuk</div>
       <div class="ctotal" id="menuClosingTotal">Rp0</div>
       <div class="terbilang on-dark" id="menuClosingWords" aria-live="polite"></div>
-      <div class="csub" id="menuClosingSub">0 kali jualan • 0 barang laku</div>
+      <div class="csub" id="menuClosingSub">0 transaksi • 0 barang terjual</div>
       <div class="closing-breakdown">
         <div class="break-card">
           <div class="break-label">💵 Penjualan Tunai (Cash) — Setor ke Owner</div>
@@ -748,7 +807,7 @@
     </div>
 
     <div class="card" id="menuRekapCard" style="display:none">
-      <h2><span class="hi o" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-bars"/></svg></span>Barang Apa Aja yang Laku</h2>
+      <h2><span class="hi o" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-bars"/></svg></span>Barang Apa Aja yang Terjual</h2>
       <p class="desc">Dipisah per cara bayar — barang yang sama bisa muncul dua kali: sekali Tunai, sekali QRIS.</p>
       <table class="vtable"><thead><tr><th>Barang</th><th>Jumlah</th><th>Uang</th></tr></thead><tbody id="menuRekapList"></tbody></table>
       <div class="big-banner"><div class="bl">Total Semua</div><div class="bt" id="menuRekapTotal">Rp0</div></div>
@@ -771,7 +830,7 @@
 <nav class="bnav" id="bottomNav" aria-label="Navigasi bawah">
   <div class="bnav-inner">
     <button type="button" data-go="top" class="on" aria-label="Ke atas, ringkasan"><svg class="ico" aria-hidden="true"><use href="#i-home"/></svg><span>Beranda</span></button>
-    <button type="button" data-go="salesCard" aria-label="Ke daftar penjualan"><svg class="ico" aria-hidden="true"><use href="#i-list"/></svg><span>Jualan</span></button>
+    <button type="button" data-go="salesCard" aria-label="Ke daftar penjualan"><svg class="ico" aria-hidden="true"><use href="#i-list"/></svg><span>Transaksi</span></button>
     <button type="button" class="bn-kasir" id="navRush" aria-label="Buka Kasir Cepat"><span class="knob" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-bolt"/></svg></span><span class="lbl">Kasir</span></button>
     <button type="button" data-go="closingCard" aria-label="Ke tutup warung"><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg><span>Tutup</span></button>
     <button type="button" data-go="dataCard" aria-label="Ke data dan cadangan"><svg class="ico" aria-hidden="true"><use href="#i-db"/></svg><span>Data</span></button>
@@ -947,6 +1006,13 @@
   var laciData={};     // {'YYYY-MM-DD':{awal:n,hitung:n|null}}
   var BIG_PRICE_LIMIT = 100000;
 
+  var MAX_QTY=999;
+  function itemQty(it){
+    var q=Math.round(Number(it&&it.qty));
+    if(!isFinite(q) || q<1) return 1;
+    return Math.min(q,MAX_QTY);
+  }
+  function itemSub(it){ return Math.round(Number(it.price)||0)*itemQty(it); }
   function cleanTx(t){
     if(!t || typeof t!=='object') return null;
     var time=new Date(t.time);
@@ -965,9 +1031,10 @@
     if(t.rush){
       o.rush=true;
       o.items=(Array.isArray(t.items)?t.items:[]).map(function(it){
-        return {name:String((it&&it.name)||'').slice(0,120), price:Math.round(Number(it&&it.price)||0)};
+        // price = harga satuan; qty = jumlah (catatan lama nggak punya qty -> 1)
+        return {name:String((it&&it.name)||'').slice(0,120), price:Math.round(Number(it&&it.price)||0), qty:itemQty(it)};
       });
-      if(!o.qty) o.qty=o.items.length;
+      if(!o.qty) o.qty=o.items.reduce(function(a,it){return a+it.qty;},0);
     }
     return o;
   }
@@ -984,7 +1051,7 @@
   }
   function serializeTx(t){
     var o={name:t.name,qty:t.qty,unit:t.unit||'',price:t.price,total:t.total,paid:t.paid,pay:t.pay,time:t.time.toISOString()};
-    if(t.rush){ o.rush=true; o.items=(t.items||[]).map(function(i){return {name:i.name,price:i.price};}); }
+    if(t.rush){ o.rush=true; o.items=(t.items||[]).map(function(i){ var r={name:i.name,price:i.price}; if(itemQty(i)>1) r.qty=itemQty(i); return r;}); }
     return o;
   }
   function persist(){
@@ -1184,7 +1251,7 @@
   $('rushPayTunaiBtn').addEventListener('click',function(){ setRushPayMethod('tunai'); });
   $('rushPayQrisBtn').addEventListener('click',function(){ setRushPayMethod('qris'); });
 
-  var rushItems=[]; // {name, price}
+  var rushItems=[]; // {name, price (harga satuan), qty}
   var QUICK_PRICES=[1000,2000,3000,5000,10000,15000,20000,25000];
   var NOTES=[2000,5000,10000,20000,50000,100000];
   var lastSaveSnap=null;
@@ -1277,7 +1344,7 @@
       if(f.price){
         b.appendChild(document.createTextNode(' '+formatDigits(f.price)));
         b.setAttribute('aria-label','Tambah '+f.name+' '+formatRp(f.price));
-        b.addEventListener('click',function(){ pushRushItem(f.name,f.price,false); });
+        b.addEventListener('click',function(){ pushRushItem(f.name,f.price,false,getQty(),true); });
       } else {
         var np=document.createElement('span'); np.className='np'; np.textContent='isi harga';
         b.appendChild(np);
@@ -1301,11 +1368,40 @@
     QUICK_PRICES.forEach(function(p){
       var b=document.createElement('button'); b.type='button'; b.className='chip';
       b.textContent='+'+formatDigits(p); b.setAttribute('aria-label','Tambah harga '+formatRp(p));
-      b.addEventListener('click',function(){ pushRushItem($('rushName').value.trim(),p,true); });
+      b.addEventListener('click',function(){ pushRushItem($('rushName').value.trim(),p,true,getQty(),true); });
       box.appendChild(b);
     });
   }
-  function rushSum(){ return rushItems.reduce(function(s,v){return s+v.price;},0); }
+  function rushSum(){ return rushItems.reduce(function(s,v){return s+itemSub(v);},0); }
+  function rushQtyTotal(){ return rushItems.reduce(function(s,v){return s+itemQty(v);},0); }
+  // Jumlah di stepper (min 1, maks 999)
+  function getQty(){
+    var el=$('rushQty'); if(!el) return 1;
+    var q=parseInt(String(el.value).replace(/[^0-9]/g,''),10);
+    if(!isFinite(q) || q<1) return 1;
+    return Math.min(q,MAX_QTY);
+  }
+  function setQty(q){
+    q=Math.round(Number(q)||1); if(q<1) q=1; if(q>MAX_QTY) q=MAX_QTY;
+    $('rushQty').value=String(q);
+    $('btnQtyMinus').disabled = q<=1;
+  }
+  // Barang yang lagi diketik (belum ditekan Tambah Harga) — ikut kehitung di Total Belanja & ikut kesimpen
+  function pendingItem(){
+    var p=getMoney('rushPrice');
+    if(!p || p<=0) return null;
+    return {name:$('rushName').value.trim(), price:Math.round(p), qty:getQty()};
+  }
+  function sameLine(a,b){ return normName(a.name)===normName(b.name) && Math.round(a.price)===Math.round(b.price); }
+  // Gabung ke baris yang sama (nama + harga satuan sama), kalau belum ada bikin baris baru
+  function addOrMerge(it){
+    it={name:it.name||'', price:Math.round(it.price), qty:itemQty(it)};
+    for(var i=0;i<rushItems.length;i++){
+      if(sameLine(rushItems[i],it)){ rushItems[i].qty=Math.min(MAX_QTY,itemQty(rushItems[i])+it.qty); return rushItems[i]; }
+    }
+    rushItems.push(it); return it;
+  }
+  function clearEntry(){ $('rushPrice').value=''; $('rushName').value=''; setQty(1); }
   function renderPaidChips(sum){
     var box=$('paidChips'); box.innerHTML='';
     if(!sum) return;
@@ -1323,18 +1419,48 @@
     chain.innerHTML='';
     wrap.style.display=rushItems.length?'block':'none';
     rushItems.forEach(function(it,i){
-      if(i>0){ var plus=document.createElement('span'); plus.className='calc-plus'; plus.setAttribute('aria-hidden','true'); plus.textContent='+'; chain.appendChild(plus); }
-      var chip=document.createElement('span'); chip.className='calc-chip';
-      var lbl=document.createElement('span'); lbl.textContent= it.name ? (it.name+' • '+formatRp(it.price)) : formatRp(it.price);
-      var del=document.createElement('button'); del.type='button'; del.className='calc-del'; del.innerHTML='<svg class="ico" aria-hidden="true"><use href="#i-x"/></svg>'; del.setAttribute('aria-label','Hapus '+(it.name||'harga')+' '+formatRp(it.price));
+      var q=itemQty(it);
+      var chip=document.createElement('div'); chip.className='calc-chip line';
+      var info=document.createElement('div'); info.className='line-info';
+      var nm=document.createElement('div'); nm.className='line-name'; nm.textContent=it.name||'Tanpa nama';
+      var calc=document.createElement('div'); calc.className='line-calc';
+      if(q>1){ calc.appendChild(document.createTextNode(q+' × '+formatRp(it.price)+' = ')); var bb=document.createElement('b'); bb.textContent=formatRp(itemSub(it)); calc.appendChild(bb); }
+      else calc.textContent=formatRp(it.price);
+      info.appendChild(nm); info.appendChild(calc);
+      var qb=document.createElement('div'); qb.className='line-qty';
+      var minus=document.createElement('button'); minus.type='button'; minus.className='lq-btn'; minus.textContent='−'; minus.setAttribute('aria-label','Kurangi jumlah '+(it.name||'barang'));
+      minus.addEventListener('click',function(){
+        if(itemQty(rushItems[i])<=1){ rushItems.splice(i,1); } else { rushItems[i].qty=itemQty(rushItems[i])-1; }
+        renderRush();
+      });
+      var n=document.createElement('span'); n.className='lq-n'; n.textContent=String(q); n.setAttribute('aria-label','Jumlah '+q);
+      var plus=document.createElement('button'); plus.type='button'; plus.className='lq-btn'; plus.textContent='+'; plus.setAttribute('aria-label','Tambah jumlah '+(it.name||'barang'));
+      plus.addEventListener('click',function(){ rushItems[i].qty=Math.min(MAX_QTY,itemQty(rushItems[i])+1); renderRush(); });
+      qb.appendChild(minus); qb.appendChild(n); qb.appendChild(plus);
+      var del=document.createElement('button'); del.type='button'; del.className='calc-del'; del.innerHTML='<svg class="ico" aria-hidden="true"><use href="#i-x"/></svg>'; del.setAttribute('aria-label','Hapus '+(it.name||'harga')+' '+formatRp(itemSub(it)));
       del.addEventListener('click',function(){ rushItems.splice(i,1); renderRush(); $('rushPrice').focus(); });
-      chip.appendChild(lbl); chip.appendChild(del); chain.appendChild(chip);
+      chip.appendChild(info); chip.appendChild(qb); chip.appendChild(del); chain.appendChild(chip);
     });
-    var sum=rushSum();
+    var added=rushSum(), pend=pendingItem(), pendSub=pend?itemSub(pend):0;
+    var sum=added+pendSub;
     $('rushTotal').textContent=formatRp(sum);
-    $('rushCount').textContent=rushItems.length ? rushItems.length+' harga dimasukkan'+(isQrisRush()?' • QRIS':'') : 'Belum ada harga';
+    var units=rushQtyTotal()+(pend?pend.qty:0);
+    var cnt = units ? (units+' barang'+(isQrisRush()?' • QRIS':'')) : 'Belum ada harga';
+    $('rushCount').textContent=cnt;
+    var pe=$('rushPending');
+    if(pend){
+      pe.style.display='block';
+      pe.textContent='termasuk yang lagi diketik: '+(pend.qty>1?pend.qty+' × ':'')+(pend.name?pend.name+' ':'')+(pend.qty>1?formatRp(pend.price)+' = '+formatRp(pendSub):formatRp(pend.price));
+    } else { pe.style.display='none'; pe.textContent=''; }
     setWords('rushTerbilang',sum,'Totalnya: ');
-    setWords('rushPriceWords',getMoney('rushPrice'),'Harga ini: ');
+    setWords('rushPriceWords',getMoney('rushPrice'),'Harga satuan: ');
+    // preview baris: 2 × Rp10.000 = Rp20.000
+    var lp=$('rushLinePreview'); lp.innerHTML='';
+    var pv=getMoney('rushPrice'), pq=getQty();
+    if(pv>0){
+      if(pq>1){ lp.appendChild(document.createTextNode(pq+' × '+formatRp(pv)+' = ')); var b2=document.createElement('b'); b2.textContent=formatRp(pv*pq); lp.appendChild(b2); }
+      else { lp.appendChild(document.createTextNode('1 × '+formatRp(pv)+' = ')); var b3=document.createElement('b'); b3.textContent=formatRp(pv); lp.appendChild(b3); }
+    }
     var paidRaw=$('rushPaid').value, change=$('rushChange');
     var paidVal=paidRaw===''?null:getMoney('rushPaid');
     change.classList.remove('short');
@@ -1350,7 +1476,9 @@
     }
     renderPaidChips(isQrisRush()?0:sum);
     var saveBtn=$('btnRushSave'), note=$('rushBlockNote'), reason='';
-    if(rushItems.length>0 && !isQrisRush()){
+    var hasAny = rushItems.length>0 || !!pend;
+    if(!hasAny) reason='';
+    else if(!isQrisRush()){
       if(paidVal===null) reason='⚠️ Isi uang pembeli dulu — baru bisa disimpan ke rekap.';
       else if(paidVal<sum) reason='⚠️ Uangnya kurang '+formatRp(sum-paidVal)+' — belum bisa disimpan. Cek lagi total sama uangnya ya.';
     }
@@ -1361,29 +1489,39 @@
     // ringkasan hari ini di atas Kasir Cepat
     var s=stats(transactions), strip=$('rushStrip');
     strip.innerHTML='';
-    [ (isToday()?'Hari ini: ':'Tanggal ini: ')+formatRp(s.total), s.n+' jualan', '💵 '+shortRp(s.tunai)+' • 📱 '+shortRp(s.qris) ].forEach(function(x){
+    [ (isToday()?'Hari ini: ':'Tanggal ini: ')+formatRp(s.total), s.n+' transaksi', '💵 '+shortRp(s.tunai)+' • 📱 '+shortRp(s.qris) ].forEach(function(x){
       var sp=document.createElement('span'); sp.textContent=x; strip.appendChild(sp);
     });
   }
-  function pushRushItem(name,price,keepNameFocus){
+  // Tambah barang (dari chip langganan / harga cepat). Kalau baris sama udah ada -> jumlahnya nambah.
+  function pushRushItem(name,price,keepNameFocus,qty,clearAfter){
     price=Math.round(price);
+    qty=itemQty({qty:qty||1});
     if(!price || price<=0){ showToast('Isi harganya dulu'); $('rushPrice').focus(); return; }
     confirmBigPrice(price,'rushPrice',function(){
-      rushItems.push({name:name||'', price:price});
+      var line=addOrMerge({name:name||'', price:price, qty:qty});
+      if(clearAfter) clearEntry();
       haptic(10);
       renderRush();
+      if(itemQty(line)>qty) showToast((name||'Barang')+' jadi '+itemQty(line));
     });
   }
+  // Tombol "Tambah Harga": pakai harga + jumlah yang lagi diisi
   function addRushItem(){
     var v=getMoney('rushPrice');
     if(!v || v<=0){ showToast('Isi harganya dulu'); $('rushPrice').focus(); return; }
-    var nm=$('rushName').value.trim();
+    var nm=$('rushName').value.trim(), q=getQty();
     confirmBigPrice(v,'rushPrice',function(){
-      rushItems.push({name:nm, price:Math.round(v)});
-      $('rushPrice').value=''; $('rushName').value='';
+      addOrMerge({name:nm, price:Math.round(v), qty:q});
+      clearEntry();
       haptic(10); renderRush();
       if(nm){ $('rushName').focus(); } else { $('rushPrice').focus(); }
     });
+  }
+  // Pindahin barang yang lagi diketik ke daftar (dipakai pas Simpan / tap chip lain)
+  function commitPending(){
+    var p=pendingItem(); if(!p) return false;
+    addOrMerge(p); clearEntry(); return true;
   }
   var rushReturn=null;
   function openRush(){
@@ -1414,17 +1552,30 @@
   $('rushPaid').addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); if(!$('btnRushSave').disabled) $('btnRushSave').click(); } });
   $('rushPaid').addEventListener('input',renderRush);
   $('rushPrice').addEventListener('input',renderRush);
+  // Stepper Jumlah
+  $('btnQtyMinus').addEventListener('click',function(){ setQty(getQty()-1); renderRush(); });
+  $('btnQtyPlus').addEventListener('click',function(){ setQty(getQty()+1); renderRush(); });
+  $('rushQty').addEventListener('input',function(){
+    var el=this, d=el.value.replace(/[^0-9]/g,'').replace(/^0+/,'');
+    if(d.length>3) d=d.slice(0,3);
+    el.value=d;
+    renderRush();
+  });
+  $('rushQty').addEventListener('blur',function(){ setQty(getQty()); renderRush(); });
+  $('rushQty').addEventListener('focus',function(){ this.select(); });
+  $('rushQty').addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); setQty(getQty()); addRushItem(); } });
+  $('rushName').addEventListener('input',renderRush);
   function clearRush(){
-    rushItems=[]; $('rushName').value=''; $('rushPrice').value=''; $('rushPaid').value='';
+    rushItems=[]; $('rushName').value=''; $('rushPrice').value=''; $('rushPaid').value=''; setQty(1);
     setRushPayMethod('tunai');
   }
   $('btnRushReset').addEventListener('click',function(){
     clearRush(); showToast('Hitungan dibuang — tidak disimpan ke rekap'); $('rushPrice').focus();
   });
   function hideRushSaved(){ $('rushSaved').style.display='none'; lastSaveSnap=null; }
-  $('btnRushSave').addEventListener('click',function(){
-    if(rushItems.length===0){ showToast('Isi harganya dulu sebelum simpan'); $('rushPrice').focus(); return; }
-    var sum=rushSum(), payMethod=rushPayMethod, paid;
+  function saveRush(){
+    if(rushItems.length===0 && !pendingItem()){ showToast('Isi harganya dulu sebelum simpan'); $('rushPrice').focus(); return; }
+    var sum=rushSum()+(pendingItem()?itemSub(pendingItem()):0), payMethod=rushPayMethod, paid;
     if(payMethod==='qris'){ paid=sum; }
     else {
       var raw=$('rushPaid').value; paid=raw===''?null:getMoney('rushPaid');
@@ -1432,8 +1583,8 @@
       if(paid<sum){ showToast('Uangnya kurang '+formatRp(sum-paid)+' — belum bisa disimpan'); $('rushPaid').focus(); return; }
     }
     var before=snapshot();
-    allTx.push({name:'Belanja Kasir Cepat',qty:rushItems.length,unit:'',price:sum,total:sum,paid:paid,pay:payMethod,rush:true,
-      items:rushItems.map(function(it){return {name:it.name,price:it.price};}),time:stampNow()});
+    allTx.push({name:'Belanja Kasir Cepat',qty:rushQtyTotal(),unit:'',price:sum,total:sum,paid:paid,pay:payMethod,rush:true,
+      items:rushItems.map(function(it){ var r={name:it.name,price:it.price}; if(itemQty(it)>1) r.qty=itemQty(it); return r; }),time:stampNow()});
     var saved=persist();
     var back=(payMethod==='tunai')?paid-sum:0;
     clearRush(); render(); renderFavs(); haptic(25);
@@ -1442,6 +1593,15 @@
     $('rushSaved').style.display='flex';
     if(!saved) showToast('⚠️ Tersimpan di layar, tapi browser nggak bisa nyimpen — cadangkan manual!');
     $('rushPrice').focus();
+  }
+  $('btnRushSave').addEventListener('click',function(){
+    var p=pendingItem();
+    if(p){
+      // barang yang lagi diketik ikut disimpen; cek dulu kalau harga satuannya gede (anti kelebihan nol)
+      confirmBigPrice(p.price,'rushPrice',function(){ commitPending(); renderRush(); saveRush(); });
+      return;
+    }
+    saveRush();
   });
   $('btnRushUndo').addEventListener('click',function(){
     if(!lastSaveSnap) return;
@@ -1477,13 +1637,17 @@
   // 1 transaksi Kasir Cepat dipecah jadi item-itemnya biar nama barang ikut kehitung per barang
   function expandForRekap(t){
     if(t.rush && t.items && t.items.length){
-      return t.items.map(function(it){ return {name: it.name ? it.name : 'Belanja Kasir Cepat (tanpa nama)', unit:'', qty:1, total:it.price}; });
+      return t.items.map(function(it){ return {name: it.name ? it.name : 'Belanja Kasir Cepat (tanpa nama)', unit:'', qty:itemQty(it), total:itemSub(it)}; });
     }
     return [{name:t.name, unit:t.unit||'', qty:t.qty, total:t.total}];
   }
   function rushItemsText(t){
     if(!(t.rush && t.items && t.items.length)) return '';
-    return t.items.map(function(it){ return it.name ? (it.name+' '+formatRp(it.price)) : (formatRp(it.price)+' (tanpa nama)'); }).join(' • ');
+    return t.items.map(function(it){
+      var q=itemQty(it);
+      var p=q>1 ? (q+'×'+formatRp(it.price)+'='+formatRp(itemSub(it))) : formatRp(it.price);
+      return it.name ? (it.name+' '+p) : (p+' (tanpa nama)');
+    }).join(' • ');
   }
   function aggregate(list){
     var agg={};
@@ -1513,8 +1677,8 @@
       lines.push((i+1)+'. '+a.name+' — '+a.qty+(a.unit?' '+a.unit:'')+' = '+formatRp(a.total)+' ['+(a.pay==='qris'?'Penjualan QRIS':'Penjualan Tunai (Cash)')+']');
     });
     lines.push('--------------------------------');
-    lines.push('Berapa kali jualan: '+s.n+' kali');
-    lines.push('Barang laku: '+s.qty);
+    lines.push('Jumlah transaksi: '+s.n);
+    lines.push('Barang terjual: '+s.qty);
     lines.push('Total Penjualan Tunai (Cash di laci, disetor): '+formatRp(s.tunai));
     lines.push('Total Penjualan QRIS (masuk rekening): '+formatRp(s.qris));
     lines.push('TOTAL UANG MASUK: '+formatRp(s.total));
@@ -1623,7 +1787,7 @@
         b.className='bar'+(i===6?' sel':'')+(i===peak?' peak':'');
         var lbl=x.d.toLocaleDateString('id-ID',{weekday:'short'});
         var full=x.d.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long'});
-        b.setAttribute('aria-label',full+': '+formatRp(x.s.total)+', '+x.s.n+' jualan');
+        b.setAttribute('aria-label',full+': '+formatRp(x.s.total)+', '+x.s.n+' transaksi');
         b.title=full+' — '+formatRp(x.s.total);
         var th=max?Math.round(x.s.tunai/max*100):0, qh=max?Math.round(x.s.qris/max*100):0;
         b.innerHTML='<span class="v"></span><span class="col"><i class="bq" style="height:'+qh+'%"></i><i class="bt" style="height:'+th+'%"></i></span><span class="d"></span>';
@@ -1632,7 +1796,7 @@
         b.addEventListener('click',function(){ setWorkDate(x.d); });
         bars.appendChild(b);
       });
-      bars.setAttribute('aria-label','Grafik jualan 7 hari terakhir');
+      bars.setAttribute('aria-label','Grafik penjualan 7 hari terakhir');
       $('chartDesc').textContent='7 hari sampai tanggal yang dibuka. Tap batang buat pindah tanggal.';
       if(sum7>0) insight='Total 7 hari: '+formatRp(sum7)+' • rata-rata '+formatRp(sum7/7)+'/hari'+(pv>0?' • paling rame: '+days[peak].d.toLocaleDateString('id-ID',{weekday:'long'}):'');
     } else {
@@ -1643,16 +1807,16 @@
       for(var h2=mn;h2<=mx;h2++){
         var v2=byH[h2]||{t:0,q:0,n:0};
         var el=document.createElement('div'); el.className='bar'+(h2===hp?' peak':''); el.style.cursor='default';
-        el.setAttribute('role','img'); el.setAttribute('aria-label','Jam '+h2+': '+formatRp(v2.t+v2.q)+', '+v2.n+' jualan');
+        el.setAttribute('role','img'); el.setAttribute('aria-label','Jam '+h2+': '+formatRp(v2.t+v2.q)+', '+v2.n+' transaksi');
         var t2=hm?Math.round(v2.t/hm*100):0, q2=hm?Math.round(v2.q/hm*100):0;
         el.innerHTML='<span class="v"></span><span class="col"><i class="bq" style="height:'+q2+'%"></i><i class="bt" style="height:'+t2+'%"></i></span><span class="d"></span>';
         el.querySelector('.v').textContent=(h2===hp)?shortRp(v2.t+v2.q):'';
         el.querySelector('.d').textContent=pad(h2);
         bars.appendChild(el);
       }
-      bars.setAttribute('aria-label','Grafik jualan per jam');
-      $('chartDesc').textContent='Jualan per jam '+dayWord()+' — kelihatan jam berapa warung paling rame.';
-      if(hp>=0) insight='🔥 Paling rame jam '+pad(hp)+'.00–'+pad(hp+1)+'.00: '+hpn+' jualan, '+formatRp(hm);
+      bars.setAttribute('aria-label','Grafik penjualan per jam');
+      $('chartDesc').textContent='Penjualan per jam '+dayWord()+' — kelihatan jam berapa warung paling rame.';
+      if(hp>=0) insight='🔥 Paling rame jam '+pad(hp)+'.00–'+pad(hp+1)+'.00: '+hpn+' transaksi, '+formatRp(hm);
     }
     $('chartInsight').textContent=insight;
   }
@@ -1663,7 +1827,7 @@
     var s=stats(transactions), res=$('laciRes'), lr=laciResult(s);
     res.className='laci-res';
     if(!lr || (!lr.awal && lr.hitung===null)){
-      res.innerHTML=''; res.textContent=s.tunai? 'Seharusnya ada '+formatRp(s.tunai)+' uang tunai dari jualan. Isi hasil hitung laci buat cek selisih.' : 'Isi uang di laci buat cek selisih.';
+      res.innerHTML=''; res.textContent=s.tunai? 'Seharusnya ada '+formatRp(s.tunai)+' uang tunai dari penjualan. Isi hasil hitung laci buat cek selisih.' : 'Isi uang di laci buat cek selisih.';
       return;
     }
     res.innerHTML='';
@@ -1674,7 +1838,7 @@
     else if(lr.diff>0){ res.classList.add('warn'); b.textContent='🔼 Lebih '+formatRp(lr.diff); }
     else { res.classList.add('warn'); b.textContent='🔽 Kurang '+formatRp(Math.abs(lr.diff)); }
     res.appendChild(b); res.appendChild(info);
-    if(lr.diff!==0){ var h=document.createElement('div'); h.style.fontWeight='600'; h.style.marginTop='4px'; h.textContent= lr.diff>0?'Cek: mungkin ada jualan yang belum dicatat.':'Cek: mungkin ada kembalian salah atau pengeluaran yang belum dicatat.'; res.appendChild(h); }
+    if(lr.diff!==0){ var h=document.createElement('div'); h.style.fontWeight='600'; h.style.marginTop='4px'; h.textContent= lr.diff>0?'Cek: mungkin ada transaksi yang belum dicatat.':'Cek: mungkin ada kembalian salah atau pengeluaran yang belum dicatat.'; res.appendChild(h); }
   }
   function setLaciInputs(){
     var l=laciFor();
@@ -1700,7 +1864,7 @@
     $('sumQris').textContent='📱 QRIS '+formatRp(s.qris);
     $('splitT').style.width=(s.total?s.tunai/s.total*100:0)+'%';
     $('splitQ').style.width=(s.total?s.qris/s.total*100:0)+'%';
-    $('sumTx').textContent=s.n; $('sumTxSub').textContent='kali '+w;
+    $('sumTx').textContent=s.n; $('sumTxSub').textContent='transaksi '+w;
     $('sumQty').textContent=s.qty;
     $('sumAvg').textContent=formatRp(s.n?s.total/s.n:0);
     // bandingkan sama hari sebelumnya
@@ -1714,7 +1878,7 @@
     $('closingTunai').textContent=formatRp(s.tunai);
     $('closingQris').textContent=formatRp(s.qris);
     setWords('closingTerbilang',s.total,'Totalnya: ');
-    $('closingSub').textContent=s.n+' kali jualan • '+s.qty+' barang laku';
+    $('closingSub').textContent=s.n+' transaksi • '+s.qty+' barang terjual';
 
     renderChart();
 
@@ -1750,7 +1914,7 @@
     $('menuDate').textContent=todayStr();
     $('menuClosingTotal').textContent=formatRp(s.total);
     setWords('menuClosingWords',s.total,'Totalnya: ');
-    $('menuClosingSub').textContent=s.n+' kali jualan • '+s.qty+' barang laku';
+    $('menuClosingSub').textContent=s.n+' transaksi • '+s.qty+' barang terjual';
     $('menuClosingTunai').textContent=formatRp(s.tunai);
     $('menuClosingTunaiSub').textContent=s.cTunai+' penjualan tunai • uang cash di laci';
     $('menuClosingQris').textContent=formatRp(s.qris);
@@ -1990,7 +2154,7 @@
 
   /* ================= Mulai ================= */
   window.matchMedia && matchMedia('(prefers-color-scheme: dark)').addEventListener && matchMedia('(prefers-color-scheme: dark)').addEventListener('change',applyTheme);
-  applyTheme(); loadData(); loadLangganan(); seedDefaultLangganan(); updateSavePill();
+  applyTheme(); loadData(); loadLangganan(); seedDefaultLangganan(); updateSavePill(); setQty(1);
   refreshDateLabels(); setLaciInputs(); render(); renderRush(); syncLayers();
   window.__warung={get all(){return allTx;},get today(){return transactions;}}; // buat debugging/tes
 })();
